@@ -17,3 +17,4 @@ pico_sdk_init()
 
 add_subdirectory(examples/bringup)
 add_subdirectory(examples/all_strands)
+add_subdirectory(examples/strand_order)

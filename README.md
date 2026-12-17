@@ -102,6 +102,14 @@ red (where a strand ends shows at a glance). On USB serial (tio): a number + Ent
 builds with the same `ninja -C build` (-> `build/examples/all_strands/all_strands.uf2`); change the
 defaults with e.g. `-DALL_STRANDS_LEN=150 -DALL_STRANDS_BRIGHTNESS=32`.
 
+`firmware/examples/strand_order` lights one strand at a time so you can check which output feeds which
+strand: OUT1 (J2) strands are red, OUT2 (J3) green, with 1-8 white dots at each end for the data line. It
+auto-advances 3 s per strand; `n`/`p` step, a number + Enter jumps, `a` auto, `+`/`-` speed, `c`
+cumulative, `b` brightness, `?` help.
+
+StripTest (the PicoLEDs renderer stress test) builds for this board from PicoLEDs with
+`cmake --preset budget-board && ninja -C build-bb StripTest`.
+
 ## Still to do
 
 - Bench-test the boards when they arrive (JLC shipped them 2026-11-16) and fix whatever the checklist turns up.
