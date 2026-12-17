@@ -16,3 +16,4 @@ set(CMAKE_CXX_STANDARD 17)
 pico_sdk_init()
 
 add_subdirectory(examples/bringup)
+add_subdirectory(examples/all_strands)

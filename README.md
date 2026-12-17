@@ -94,6 +94,14 @@ with:
 
 and flash with `picotool load -f -x bringup.uf2`.
 
+## Test firmware
+
+`firmware/examples/all_strands` lights every strand on GP0-15 the same: 200 px green with every 10th
+red (where a strand ends shows at a glance). On USB serial (tio): a number + Enter lights that many
+(0 = off, up to 1000), `+`/`-` doubles/halves the brightness (starts at 16/256), `?` prints help. It
+builds with the same `ninja -C build` (-> `build/examples/all_strands/all_strands.uf2`); change the
+defaults with e.g. `-DALL_STRANDS_LEN=150 -DALL_STRANDS_BRIGHTNESS=32`.
+
 ## Still to do
 
 - Bench-test the boards when they arrive (JLC shipped them 2026-11-16) and fix whatever the checklist turns up.
