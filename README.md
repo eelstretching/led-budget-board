@@ -94,6 +94,39 @@ with:
 
 and flash with `picotool load -f -x bringup.uf2`.
 
+## Building for the budget board (command line)
+
+**1. Get the latest** (from the `led-budget-board` directory):
+
+```sh
+git pull
+```
+
+**2. Configure** (the first time, and after a pull that changes a `CMakeLists.txt`; harmless every time):
+
+```sh
+cmake -S firmware -B build -G Ninja
+```
+
+With the VS Code Pico extension installed (`~/.pico-sdk`), cmake finds the SDK (2.3.0) and the Arm
+compiler by itself. Without it, add `-DPICO_SDK_PATH=/path/to/pico-sdk` and put `arm-none-eabi-gcc`
+on the PATH.
+
+**3. Build** what you need (or everything with plain `ninja -C build`):
+
+```sh
+ninja -C build all_strands strand_order
+```
+
+**4. Flash** over USB, with the board plugged in and running:
+
+```sh
+picotool load -f -x build/examples/all_strands/all_strands.uf2
+picotool load -f -x build/examples/strand_order/strand_order.uf2
+```
+
+StripTest lives in PicoLEDs: see its README, "Building for the budget board".
+
 ## Test firmware
 
 `firmware/examples/all_strands` lights every strand on GP0-15 the same: 200 px green with every 10th
